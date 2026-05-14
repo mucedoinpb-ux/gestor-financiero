@@ -1,17 +1,18 @@
-const CACHE_NAME = "finanzas-pro-v1";
+const CACHE_NAME = "gestor-financiero-v2";
 
 const urlsToCache = [
 
-"./",
-"./index.html",
-"./styles.css",
-"./app.js"
+"/gestor-financiero/",
+"/gestor-financiero/index.html",
+"/gestor-financiero/styles.css",
+"/gestor-financiero/app.js",
+"/gestor-financiero/manifest.json"
 
 ];
 
-// =========================
-// INSTALACION
-// =========================
+// ======================
+// INSTALAR
+// ======================
 
 self.addEventListener("install",event=>{
 
@@ -28,9 +29,9 @@ return cache.addAll(urlsToCache);
 
 });
 
-// =========================
+// ======================
 // FETCH
-// =========================
+// ======================
 
 self.addEventListener("fetch",event=>{
 
