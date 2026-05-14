@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color"
+content="#c8b6a6">
+
+<title>Gestor Financiero Pro</title>
+
+<!-- Tailwind -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Google Fonts -->
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- Icons -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet"
+href="styles.css">
+
+<link rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body class="bg-[#f6f3ee] text-gray-800">
+
+<div class="min-h-screen p-4 md:p-8">
+
+<!-- HEADER -->
+
+<div class="flex flex-col lg:flex-row justify-between gap-4 mb-8">
+
+<div>
+
+<h1 class="text-4xl font-bold mb-2">
+Gestor Financiero Pro
+</h1>
+
+<p class="text-gray-600">
+Control inteligente de flujo financiero
+</p>
+
+</div>
+
+<div class="flex flex-wrap gap-3">
+
+<button
+id="toggleDark"
+class="top-button">
+
+🌙
+
+</button>
+
+<button
+id="btnExportarJSON"
+class="top-button bg-blue-500 text-white">
+
+Backup
+
+</button>
+
+<button
+id="btnExportarCSV"
+class="top-button bg-green-500 text-white">
+
+Excel
+
+</button>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+
+<div class="card">
+
+<p class="dashboard-label">
+Gastos del mes
+</p>
+
+<h2 id="totalGastos"
+class="dashboard-number">
+$0
+</h2>
+
+</div>
+
+<div class="card">
+
+<p class="dashboard-label">
+Ingresos
+</p>
+
+<h2 id="totalIngresos"
+class="dashboard-number text-green-500">
+$0
+</h2>
+
+</div>
+
+<div class="card">
+
+<p class="dashboard-label">
+Balance real
+</p>
+
+<h2 id="balanceTotal"
+class="dashboard-number">
+$0
+</h2>
+
+</div>
+
+<div class="card">
+
+<p class="dashboard-label">
+Cuotas pendientes
+</p>
+
+<h2 id="cuotasPendientes"
+class="dashboard-number">
+0
+</h2>
+
+</div>
+
+</div>
+
+<!-- CONTENIDO -->
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+<!-- COLUMNA IZQUIERDA -->
+
+<div class="space-y-6">
+
+<!-- TARJETAS -->
+
+<div class="card">
+
+<h2 class="section-title">
+Tarjetas
+</h2>
+
+<div class="space-y-4">
+
+<input
+id="nombreTarjeta"
+type="text"
+placeholder="Ej: Visa Galicia"
+class="input">
+
+<div class="grid grid-cols-2 gap-4">
+
+<input
+id="cierreTarjeta"
+type="number"
+placeholder="Cierre"
+class="input">
+
+<input
+id="vencimientoTarjeta"
+type="number"
+placeholder="Vencimiento"
+class="input">
+
+</div>
+
+<button
+id="btnAgregarTarjeta"
+class="primary-button">
+
+Guardar Tarjeta
+
+</button>
+
+</div>
+
+<div
+id="listaTarjetas"
+class="space-y-3 mt-6">
+</div>
+
+</div>
+
+<!-- CATEGORIAS -->
+
+<div class="card">
+
+<h2 class="section-title">
+Categorías
+</h2>
+
+<div class="flex gap-3 mb-4">
+
+<input
+id="nuevaCategoria"
+type="text"
+placeholder="Nueva categoría"
+class="input flex-1">
+
+<button
+id="btnAgregarCategoria"
+class="icon-button">
+
+<i class="fa-solid fa-plus"></i>
+
+</button>
+
+</div>
+
+<div
+id="listaCategorias"
+class="space-y-3">
+</div>
+
+</div>
+
+<!-- INGRESOS -->
+
+<div class="card">
+
+<h2 class="section-title">
+Ingresos
+</h2>
+
+<form
+id="formularioIngreso"
+class="space-y-4">
+
+<select
+id="tipoIngreso"
+class="input">
+
+<option>Sueldo</option>
+<option>Ingreso Extra</option>
+<option>Transferencia</option>
+<option>Otros</option>
+
+</select>
+
+<input
+id="montoIngreso"
+type="number"
+placeholder="Monto"
+class="input">
+
+<button
+type="submit"
+class="success-button">
+
+Guardar Ingreso
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- COLUMNA CENTRAL -->
+
+<div class="space-y-6">
+
+<!-- NUEVO GASTO -->
+
+<div class="card">
+
+<h2 class="section-title">
+Nuevo Gasto
+</h2>
+
+<form
+id="formularioGasto"
+class="space-y-4">
+
+<input
+id="descripcion"
+type="text"
+placeholder="Descripción"
+class="input">
+
+<div class="grid grid-cols-2 gap-4">
+
+<input
+id="monto"
+type="number"
+placeholder="Monto"
+class="input">
+
+<select
+id="moneda"
+class="input">
+
+<option value="ARS">ARS</option>
+<option value="USD">USD</option>
+
+</select>
+
+</div>
+
+<select
+id="categoria"
+class="input">
+</select>
+
+<select
+id="tarjeta"
+class="input">
+
+<option value="">
+Efectivo / Débito
+</option>
+
+</select>
+
+<input
+id="cuotas"
+type="number"
+placeholder="Cantidad de cuotas"
+class="input">
+
+<input
+id="cotizacion"
+type="number"
+placeholder="Cotización USD"
+class="input">
+
+<input
+id="fechaCompra"
+type="date"
+class="input">
+
+<button
+type="submit"
+class="primary-button">
+
+Guardar Gasto
+
+</button>
+
+</form>
+
+</div>
+
+<!-- FILTROS -->
+
+<div class="card">
+
+<h2 class="section-title">
+Filtros
+</h2>
+
+<div class="space-y-4">
+
+<input
+id="buscarTexto"
+type="text"
+placeholder="Buscar..."
+class="input">
+
+<select
+id="filtroCategoria"
+class="input">
+
+<option value="">
+Todas las categorías
+</option>
+
+</select>
+
+<select
+id="filtroMes"
+class="input">
+
+<option value="">
+Todos los meses
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COLUMNA DERECHA -->
+
+<div class="space-y-6">
+
+<!-- TABLA -->
+
+<div class="card overflow-x-auto">
+
+<h2 class="section-title mb-6">
+Movimientos
+</h2>
+
+<table class="w-full">
+
+<thead>
+
+<tr class="border-b">
+
+<th class="table-head">
+Fecha pago
+</th>
+
+<th class="table-head">
+Detalle
+</th>
+
+<th class="table-head">
+Monto
+</th>
+
+<th class="table-head">
+Acciones
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="listaGastos">
+</tbody>
+
+</table>
+
+</div>
+
+<!-- CALENDARIO -->
+
+<div class="card">
+
+<h2 class="section-title mb-6">
+Calendario financiero
+</h2>
+
+<div
+id="calendarioFinanciero"
+class="space-y-4">
+
+</div>
+
+</div>
+
+<!-- PROYECCION -->
+
+<div class="card">
+
+<h2 class="section-title mb-6">
+Proyección financiera
+</h2>
+
+<div
+id="proyeccionFinanciera"
+class="space-y-4">
+
+</div>
+
+</div>
+
+<!-- ALERTAS -->
+
+<div class="card">
+
+<h2 class="section-title mb-6">
+Alertas financieras
+</h2>
+
+<div
+id="alertasFinancieras"
+class="space-y-4">
+
+</div>
+
+</div>
+
+<!-- PROXIMOS PAGOS -->
+
+<div class="card">
+
+<h2 class="section-title mb-6">
+Próximos pagos
+</h2>
+
+<div
+id="proximosPagos"
+class="space-y-4">
+
+</div>
+
+</div>
+
+<!-- GRAFICO -->
+
+<div class="card">
+
+<h2 class="section-title mb-6">
+Resumen mensual
+</h2>
+
+<div class="h-[280px]">
+
+<canvas
+id="graficoCategorias">
+</canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- JS -->
+
+<script src="app.js"></script>
+
+<script>
+
+if("serviceWorker" in navigator){
+
+navigator.serviceWorker
+.register("./service-worker.js")
+.then(()=>{
+
+console.log("PWA instalada");
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
